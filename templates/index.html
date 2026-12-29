@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini Chat</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main id="auth" class="card" hidden>
+    <h1>Gemini Chat</h1>
+    <p>Log in or create an account to start chatting.</p>
+    <form id="auth-form">
+      <input id="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+      <input id="password" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" minlength="6" required>
+      <p id="auth-error" role="alert"></p>
+      <button id="login" type="submit" class="primary">Login</button>
+      <button id="signup" type="button">Sign Up</button>
+    </form>
+  </main>
+  <p id="boot">Loading…</p>
+  <main id="chat" class="chat" hidden>
+    <header>
+      <h1>Gemini Chat</h1>
+      <div class="account">
+        <span id="user-email"></span>
+        <button id="clear" type="button">Clear Chat</button>
+        <button id="logout" type="button">Logout</button>
+      </div>
+    </header>
+    <section id="messages" aria-live="polite">
+      <p id="empty">Ask me anything to start the conversation.</p>
+    </section>
+    <form id="form">
+      <textarea id="input" rows="1" placeholder="Type a message" aria-label="Message"></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+  </main>
+  <script>window.FIREBASE_CONFIG = {{ firebase_config | tojson }};</script>
+  <script type="module" src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
